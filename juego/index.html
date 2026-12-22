@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Martian Robots</title>
+<style>
+  :root { --abismo: #1b1030; --ciruela: #3a1b4a; --hueso: #fbe9c6; --arena: #f2b66b; --teal: #2fb5a0; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; background: var(--abismo); overflow: hidden; }
+  body {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    touch-action: none; user-select: none; -webkit-user-select: none;
+  }
+  canvas { display: block; image-rendering: pixelated; flex: none; }
+  #mandos { display: none; width: min(100%, 460px); padding: 0 12px 12px; gap: 8px; grid-template-columns: repeat(3, 1fr); }
+  .tactil #mandos { display: grid; }
+  #mandos button {
+    height: 60px; border: 2px solid var(--ciruela); border-bottom-width: 6px; border-radius: 4px;
+    background: #2a1640; color: var(--hueso); font: 700 17px/1 ui-monospace, Menlo, Consolas, monospace;
+    touch-action: none;
+  }
+  #mandos button:active { border-bottom-width: 2px; transform: translateY(4px); }
+  #mandos button:focus-visible { outline: 3px solid var(--teal); }
+  #mandos .chico { height: 42px; font-size: 14px; color: var(--arena); }
+  @media (orientation: landscape) and (max-height: 520px) {
+    .tactil body, body.tactil { flex-direction: row; }
+    .tactil #mandos { width: 190px; grid-template-columns: 1fr 1fr; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<canvas id="pantalla" width="384" height="288" role="img"
+  aria-label="Martian Robots, juego arcade. Flechas izquierda y derecha giran el robot, flecha arriba avanza, Enter empieza."></canvas>
+<div id="mandos">
+  <button data-tecla="izq" aria-label="Girar a la izquierda">↰ L</button>
+  <button data-tecla="arriba" aria-label="Avanzar">↑ F</button>
+  <button data-tecla="der" aria-label="Girar a la derecha">↱ R</button>
+  <button class="chico" data-tecla="abajo" aria-label="Borrar la cola de instrucciones">↓ Borrar</button>
+  <button class="chico" data-tecla="ok">Empezar</button>
+  <button class="chico" data-tecla="pausa">Pausa</button>
+</div>
+<script src="motor.js"></script>
+<script src="niveles.js"></script>
+<script src="graficos.js"></script>
+<script src="juego.js"></script>
+</body>
+</html>
